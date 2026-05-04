@@ -1,0 +1,21 @@
+NOTA PESANAN
+===============
+
+Nama: Budi Santoso
+Meja: 12
+Waktu: 04/05/2026 14:30
+
+Pesanan:
+- Nasi Goreng Spesial x2
+- Es Teh Manis x2
+- Mie Goreng Original x1
+- Jus Alpukat x1
+
+Catatan:
+- Nasi Goreng: tidak pedas
+- Jus Alpukat: tanpa gula
+
+Total: Rp 85.000
+
+===============
+Terima kasih!

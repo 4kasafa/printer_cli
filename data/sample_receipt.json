@@ -1,0 +1,26 @@
+{
+  "size": "58",
+  "title": "TOKO SEJAHTERA",
+  "lines": [
+    {"divider": "="},
+    {"left": "No. Invoice", "right": "INV-20260504-001"},
+    {"left": "Tanggal", "right": "04/05/2026 14:30"},
+    {"left": "Kasir", "right": "John"},
+    {"divider": "-"},
+    {"left": "Nasi Goreng x2", "right": "30.000"},
+    {"left": "Es Teh Manis x2", "right": "10.000"},
+    {"left": "Mie Goreng x1", "right": "15.000"},
+    {"divider": "-"},
+    {"left": "Subtotal", "right": "55.000"},
+    {"left": "Pajak (10%)", "right": "5.500"},
+    {"left": "Total", "right": "60.500"},
+    {"divider": "="},
+    {"left": "Bayar", "right": "100.000"},
+    {"left": "Kembali", "right": "39.500"},
+    {"divider": "="},
+    {"center": "Terima kasih atas kunjungan Anda!"},
+    {"center": "Simpan struk ini sebagai bukti pembayaran"}
+  ],
+  "qr": "https://verify.example.com/INV-20260504-001",
+  "cut": true
+}
