@@ -2,7 +2,7 @@ import json
 
 from cli.escpos import ESCPOSBuilder
 from cli.formatter import format_line, center, divider
-from cli.qr import NativeQR
+from cli.qr import build_qr_bytes
 from cli.templates import render_template
 
 
@@ -43,7 +43,7 @@ def build_from_template(template_name, data, size="58", cut_override=None):
     if qr_data:
         builder.feed(1)
         builder.align("center")
-        qr_bytes = NativeQR.generate(qr_data, size=4, error_correction="M")
+        qr_bytes = build_qr_bytes(qr_data, paper_size=size, error_correction="M", mode="bitmap")
         builder.raw(qr_bytes)
         builder.feed(1)
 

@@ -2,7 +2,7 @@ import os
 
 from cli.escpos import ESCPOSBuilder
 from cli.formatter import format_line, center, divider, wrap_text
-from cli.qr import NativeQR
+from cli.qr import build_qr_bytes
 
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "data")
@@ -72,7 +72,7 @@ def build_from_json(data, size="58"):
     if qr:
         builder.feed(1)
         builder.align("center")
-        qr_data = NativeQR.generate(qr, size=4, error_correction="M")
+        qr_data = build_qr_bytes(qr, paper_size=size, error_correction="M", mode="bitmap")
         builder.raw(qr_data)
         builder.feed(1)
 

@@ -134,7 +134,13 @@ def strip_escpos(data_bytes):
     while i < len(data_bytes):
         b = data_bytes[i]
         if b == 0x1B:
-            if i + 1 < len(data_bytes) and data_bytes[i + 1] == 0x21:
+            if i + 1 < len(data_bytes) and data_bytes[i + 1] == 0x40:
+                i += 2
+            elif i + 1 < len(data_bytes) and data_bytes[i + 1] == 0x21:
+                i += 3
+            elif i + 2 < len(data_bytes) and data_bytes[i + 1] == 0x61:
+                i += 3
+            elif i + 2 < len(data_bytes) and data_bytes[i + 1] == 0x4D:
                 i += 3
             elif i + 3 < len(data_bytes) and data_bytes[i + 1] == 0x70:
                 i += 4
@@ -144,6 +150,13 @@ def strip_escpos(data_bytes):
             if i + 4 < len(data_bytes) and data_bytes[i + 1:i + 3] == b"(k":
                 plen = data_bytes[i + 2] | (data_bytes[i + 3] << 8)
                 i += 4 + plen
+            elif i + 7 < len(data_bytes) and data_bytes[i + 1:i + 3] == b"v0":
+                width_bytes = data_bytes[i + 4] | (data_bytes[i + 5] << 8)
+                height = data_bytes[i + 6] | (data_bytes[i + 7] << 8)
+                image_len = width_bytes * height
+                i += 8 + image_len
+            elif i + 2 < len(data_bytes) and data_bytes[i + 1] == 0x56:
+                i += 3
             elif i + 4 < len(data_bytes) and data_bytes[i + 1:i + 3] == b"v0":
                 i += 5
             else:

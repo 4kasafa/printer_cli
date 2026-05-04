@@ -1,6 +1,6 @@
 from cli.escpos import ESCPOSBuilder
 from cli.formatter import format_line, center, divider
-from cli.qr import NativeQR
+from cli.qr import build_qr_bytes
 
 
 def build_receipt(title=None, lines=None, qr=None, size="58", cut=True):
@@ -22,7 +22,7 @@ def build_receipt(title=None, lines=None, qr=None, size="58", cut=True):
     if qr:
         builder.feed(1)
         builder.align("center")
-        qr_bytes = NativeQR.generate(qr, size=4, error_correction="M")
+        qr_bytes = build_qr_bytes(qr, paper_size=size, error_correction="M", mode="bitmap")
         builder.raw(qr_bytes)
         builder.feed(1)
 
