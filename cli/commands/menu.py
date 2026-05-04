@@ -183,7 +183,10 @@ def show_preview(data_bytes, context=None):
     print(f"  +{'=' * width}+")
     print()
 
-    has_qr = b"\x1d(k" in data_bytes
+    has_native_qr = b"\x1d(k" in data_bytes
+    has_bitmap_qr = b"\x1dv0" in data_bytes
+    has_qr = has_native_qr or has_bitmap_qr
+
     if has_qr and context and context.get("qr_text"):
         qr_text = context["qr_text"]
         print(f"  QR Code: {qr_text}")
