@@ -20,7 +20,7 @@ def build_qr(text, size="58", cell_size=None, error_correction="M", cut=True):
         mode="bitmap",
     )
     builder.raw(qr_bytes)
-    builder.feed(1)
+    builder.feed(3)
 
     if cut:
         builder.cut()

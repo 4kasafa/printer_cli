@@ -24,7 +24,7 @@ def build_receipt(title=None, lines=None, qr=None, size="58", cut=True):
         builder.align("center")
         qr_bytes = build_qr_bytes(qr, paper_size=size, error_correction="M", mode="bitmap")
         builder.raw(qr_bytes)
-        builder.feed(1)
+        builder.feed(3)
 
     if cut:
         builder.cut()

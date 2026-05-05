@@ -74,7 +74,7 @@ def build_from_json(data, size="58"):
         builder.align("center")
         qr_data = build_qr_bytes(qr, paper_size=size, error_correction="M", mode="bitmap")
         builder.raw(qr_data)
-        builder.feed(1)
+        builder.feed(3)
 
     if data.get("cut", True):
         builder.cut()

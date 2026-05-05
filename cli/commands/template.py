@@ -45,7 +45,7 @@ def build_from_template(template_name, data, size="58", cut_override=None):
         builder.align("center")
         qr_bytes = build_qr_bytes(qr_data, paper_size=size, error_correction="M", mode="bitmap")
         builder.raw(qr_bytes)
-        builder.feed(1)
+        builder.feed(3)
 
     if should_cut:
         builder.cut()

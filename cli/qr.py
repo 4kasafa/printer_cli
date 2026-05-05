@@ -57,14 +57,14 @@ class NativeQR:
 
     @staticmethod
     def auto_cell_size(paper_size="58"):
-        sizes = {"58": 3, "80": 5}
+        sizes = {"58": 4, "80": 6}
         return sizes.get(str(paper_size), 4)
 
 
 class BitmapQR:
     PAPER_WIDTHS = {
         "58": 384,
-        "80": 576,
+        "80": 512,
     }
 
     ERROR_CORRECTION = {
